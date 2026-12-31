@@ -1,5 +1,5 @@
 import Trash from "../src/svgs/Trash";
-export default function Main() {
+export default function Main({ handleRemove, events }) {
   return (
     <div className="w-full max-w-5xl">
       <header className="flex justify-between items-center py-5 border-b-2 border-black/10">
