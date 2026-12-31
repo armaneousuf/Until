@@ -6,11 +6,21 @@ export function toDateKey(date) {
 }
 
 export function today() {
-    const now = new Date().toLocaleDateString("en-GB", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        year: "numeric"
-    })
-    return now;
+  const now = new Date().toLocaleDateString("en-GB", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+  return now;
+}
+
+export function formatDate(dateStr) {
+  const format = new Date(dateStr + "T00:00:00").toLocaleDateString("en-GB", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+  return format;
 }

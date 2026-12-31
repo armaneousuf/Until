@@ -1,5 +1,5 @@
 import Trash from "../src/svgs/Trash";
-import { today } from "./utils/date";
+import { today, formatDate } from "./utils/date";
 export default function Main({ handleRemove, events }) {
   return (
     <div className="w-full max-w-5xl">
@@ -20,7 +20,7 @@ export default function Main({ handleRemove, events }) {
               <div>
                 <h2 className="text-[16px]">{event.title}</h2>
                 <p className="text-[13px] mt-2 text-black/60">
-                  {event.targetDate}
+                  {formatDate(event.targetDate)}
                 </p>
               </div>
               <button
