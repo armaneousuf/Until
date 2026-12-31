@@ -22,11 +22,13 @@ export default function Main({ handleRemove, events }) {
                   {event.targetDate}
                 </p>
               </div>
-              <Trash
+              <button
                 onClick={() => handleRemove(event.id)}
                 className="cursor-pointer"
                 type="button"
-              />
+              >
+                <Trash />
+              </button>
             </div>
             <p className="text-2xl mt-2">{event.createdAt}</p>
             <div>
