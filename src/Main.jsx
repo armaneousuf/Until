@@ -37,7 +37,7 @@ export default function Main({ handleRemove, events }) {
                   <Trash />
                 </button>
               </div>
-              <p className="text-2xl mt-2">
+              <p className="text-2xl mt-2 tabular-nums">
                 {daysLeft === 0
                   ? "Today!"
                   : daysLeft > 0
