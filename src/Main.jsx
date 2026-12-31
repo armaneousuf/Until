@@ -1,5 +1,5 @@
 import Trash from "../src/svgs/Trash";
-import { today, formatDate } from "./utils/date";
+import { today, formatDate, getDaysLeft } from "./utils/date";
 export default function Main({ handleRemove, events }) {
   return (
     <div className="w-full max-w-5xl">
@@ -14,29 +14,37 @@ export default function Main({ handleRemove, events }) {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
-        {events.map((event) => (
-          <div key={event.id} className="bg-white p-5 rounded-xl">
-            <div className="flex justify-between items-start gap-2">
-              <div>
-                <h2 className="text-[16px]">{event.title}</h2>
-                <p className="text-[13px] mt-2 text-black/60">
-                  {formatDate(event.targetDate)}
-                </p>
+        {events.map((event) => {
+          const daysLeft = getDaysLeft(event.targetDate);
+          const isPassed = daysLeft < 0;
+          return (
+            <div key={event.id} className="bg-white p-5 rounded-xl">
+              <div className="flex justify-between items-start gap-2">
+                <div>
+                  <h2 className="text-[16px]">{event.title}</h2>
+                  <p className="text-[13px] mt-2 text-black/60">
+                    {formatDate(event.targetDate)}
+                  </p>
+                </div>
+                <button
+                  onClick={() => handleRemove(event.id)}
+                  className="cursor-pointer"
+                  type="button"
+                >
+                  <Trash />
+                </button>
               </div>
-              <button
-                onClick={() => handleRemove(event.id)}
-                className="cursor-pointer"
-                type="button"
-              >
-                <Trash />
-              </button>
+              <p className="text-2xl mt-2">
+               {
+                daysLeft === 0 ? "Today!" : "somethingelse"
+               }
+              </p>
+              <div>
+                <div>progress bar coming</div>
+              </div>
             </div>
-            <p className="text-2xl mt-2">{event.createdAt}</p>
-            <div>
-              <div>progress bar coming</div>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

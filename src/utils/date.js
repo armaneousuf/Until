@@ -24,3 +24,10 @@ export function formatDate(dateStr) {
   });
   return format;
 }
+
+export function getDaysLeft(dateStr) {
+  const midnight = new Date().setHours(0, 0, 0, 0);
+  const target = new Date(dateStr + "T00:00:00");
+  const remaining = Math.round((target - midnight) / (1000 * 60 * 60 * 24));
+  return remaining;
+}
