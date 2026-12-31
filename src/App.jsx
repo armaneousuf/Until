@@ -24,7 +24,7 @@ export default function App() {
   ]);
 
   const handleRemove = (id) => {
-    setEvents((prev) => prev.id !== id);
+    setEvents((prev) => prev.filter((p) => p.id !== id));
   };
 
   return (

@@ -13,61 +13,27 @@ export default function Main({ handleRemove, events }) {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
-        <div className="bg-white p-5 rounded-xl">
-          <div className="flex justify-between items-start gap-2">
-            <div>
-              <h2 className="text-[16px]">New Year 2027</h2>
-              <p className="text-[13px] mt-2 text-black/60">Fri, 1 Jan 2027</p>
+        {events.map((event) => (
+          <div key={event.id} className="bg-white p-5 rounded-xl">
+            <div className="flex justify-between items-start gap-2">
+              <div>
+                <h2 className="text-[16px]">{event.title}</h2>
+                <p className="text-[13px] mt-2 text-black/60">
+                  {event.targetDate}
+                </p>
+              </div>
+              <Trash
+                onClick={() => handleRemove(event.id)}
+                className="cursor-pointer"
+                type="button"
+              />
             </div>
-            <Trash className="cursor-pointer" type="button" />
-          </div>
-          <p className="text-2xl mt-2">1 day · 07h 52m</p>
-          <div>
-            <div>progress bar coming</div>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl">
-          <div className="flex justify-between items-start gap-2">
+            <p className="text-2xl mt-2">{event.createdAt}</p>
             <div>
-              <h2 className="text-[16px]">New Year 2027</h2>
-              <p className="text-[13px] mt-2 text-black/60">Fri, 1 Jan 2027</p>
+              <div>progress bar coming</div>
             </div>
-            <Trash className="cursor-pointer" type="button" />
           </div>
-          <p className="text-2xl mt-2">1 day · 07h 52m</p>
-          <div>
-            <div>progress bar coming</div>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl">
-          <div className="flex justify-between items-start gap-2">
-            <div>
-              <h2 className="text-[16px]">New Year 2027</h2>
-              <p className="text-[13px] mt-2 text-black/60">Fri, 1 Jan 2027</p>
-            </div>
-            <Trash className="cursor-pointer" type="button" />
-          </div>
-          <p className="text-2xl mt-2">1 day · 07h 52m</p>
-          <div>
-            <div>progress bar coming</div>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl">
-          <div className="flex justify-between items-start gap-2">
-            <div>
-              <h2 className="text-[16px]">New Year 2027</h2>
-              <p className="text-[13px] mt-2 text-black/60">Fri, 1 Jan 2027</p>
-            </div>
-            <Trash className="cursor-pointer" type="button" />
-          </div>
-          <p className="text-2xl mt-2">1 day · 07h 52m</p>
-          <div>
-            <div>progress bar coming</div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
