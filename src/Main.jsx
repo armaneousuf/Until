@@ -9,6 +9,7 @@ export default function Main({ handleRemove, events, setIsOpen }) {
           <p className="text-xs text-[#5E5D57]">{today()}</p>
         </div>
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
           className="outline-none p-2 bg-white/75 rounded-xl cursor-pointer"
         >

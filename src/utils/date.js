@@ -1,3 +1,10 @@
+export function toDateKey(date) {
+  const y = date.getYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function today() {
   const now = new Date().toLocaleDateString("en-GB", {
     weekday: "short",
