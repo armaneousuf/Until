@@ -1,5 +1,5 @@
 import Trash from "../src/svgs/Trash";
-import { today, formatDate, getDaysLeft } from "./utils/date";
+import { today, formatDate, getDaysLeft, getProgress } from "./utils/date";
 export default function Main({ handleRemove, events }) {
   return (
     <div className="w-full max-w-5xl">
@@ -47,8 +47,13 @@ export default function Main({ handleRemove, events }) {
                   <span className="ml-3 text-sm rounded p-2">Passed</span>
                 )}
               </p>
-              <div>
-                <div>progress bar coming</div>
+              <div className="w-full h-1.5 rounded-full bg-stone-950/10 overflow-hidden mt-4">
+                <div
+                  className="h-full rounded-full bg-stone-950/50 transition-all duration-300"
+                  style={{
+                    width: `${getProgress(event.createdAt, event.targetDate)}%`,
+                  }}
+                ></div>
               </div>
             </div>
           );
