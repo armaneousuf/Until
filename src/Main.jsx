@@ -48,12 +48,14 @@ export default function Main({ handleRemove, events, setIsOpen }) {
                     ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
                     : `${Math.abs(daysLeft)} ${daysLeft === -1 ? "day" : "days"} ago`}
                 {isPassed && (
-                  <span className="ml-3 text-sm rounded p-2">Passed</span>
+                  <span className="ml-3 text-sm rounded p-2 bg-white">
+                    Passed
+                  </span>
                 )}
               </p>
-              <div className="w-full h-1.5 rounded-full bg-stone-950/10 overflow-hidden mt-4">
+              <div className="w-full h-1.5 rounded-full bg-stone-950/15 overflow-hidden mt-4">
                 <div
-                  className="h-full rounded-full bg-stone-950/50 transition-all duration-300"
+                  className="h-full rounded-full bg-[#4A5D4E] transition-all duration-300"
                   style={{
                     width: `${getProgress(event.createdAt, event.targetDate)}%`,
                   }}
