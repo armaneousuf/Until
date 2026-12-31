@@ -18,7 +18,10 @@ export default function Main({ handleRemove, events }) {
           const daysLeft = getDaysLeft(event.targetDate);
           const isPassed = daysLeft < 0;
           return (
-            <div key={event.id} className="bg-white p-5 rounded-xl">
+            <div
+              key={event.id}
+              className={`${isPassed ? "bg-[#5E5D57]/20" : "bg-white"} p-5 rounded-xl`}
+            >
               <div className="flex justify-between items-start gap-2">
                 <div>
                   <h2 className="text-[16px]">{event.title}</h2>
@@ -35,9 +38,14 @@ export default function Main({ handleRemove, events }) {
                 </button>
               </div>
               <p className="text-2xl mt-2">
-               {
-                daysLeft === 0 ? "Today!" : "somethingelse"
-               }
+                {daysLeft === 0
+                  ? "Today!"
+                  : daysLeft > 0
+                    ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
+                    : `${Math.abs(daysLeft)} ${daysLeft === -1 ? "day" : "days"} ago`}
+                {isPassed && (
+                  <span className="ml-3 text-sm rounded p-2">Passed</span>
+                )}
               </p>
               <div>
                 <div>progress bar coming</div>

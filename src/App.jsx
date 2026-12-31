@@ -21,6 +21,12 @@ export default function App() {
       targetDate: "2027-05-01",
       createdAt: "2026-12-31",
     },
+    {
+      id: crypto.randomUUID(),
+      title: "Passed day",
+      targetDate: "2026-12-01",
+      createdAt: "2026-11-31",
+    },
   ]);
 
   const handleRemove = (id) => {
