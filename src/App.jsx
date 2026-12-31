@@ -28,6 +28,7 @@ export default function App() {
       createdAt: "2026-11-31",
     },
   ]);
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleRemove = (id) => {
     setEvents((prev) => prev.filter((p) => p.id !== id));
@@ -35,7 +36,19 @@ export default function App() {
 
   return (
     <main className="min-h-dvh flex justify-center items-center px-4 py-10">
-      <Main handleRemove={handleRemove} events={events} />
+      <Main handleRemove={handleRemove} events={events} setIsOpen={setIsOpen} />
+      {isOpen && (
+        <div className="fixed inset-0 bg-stone-950/40 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2 bg-stone-600/40 rounded cursor-pointer"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

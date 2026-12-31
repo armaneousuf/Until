@@ -1,6 +1,6 @@
 import Trash from "../src/svgs/Trash";
 import { today, formatDate, getDaysLeft, getProgress } from "./utils/date";
-export default function Main({ handleRemove, events }) {
+export default function Main({ handleRemove, events, setIsOpen }) {
   return (
     <div className="w-full max-w-5xl">
       <header className="flex justify-between items-center py-5 border-b-2 border-black/10">
@@ -8,7 +8,10 @@ export default function Main({ handleRemove, events }) {
           <h1 className="text-2xl">Until</h1>
           <p className="text-xs text-[#5E5D57]">{today()}</p>
         </div>
-        <button className="outline-none p-2 bg-white/75 rounded-xl cursor-pointer">
+        <button
+          onClick={() => setIsOpen(true)}
+          className="outline-none p-2 bg-white/75 rounded-xl cursor-pointer"
+        >
           + Add Event
         </button>
       </header>
