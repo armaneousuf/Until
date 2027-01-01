@@ -35,7 +35,7 @@ export default function Main({ handleRemove, events, setIsOpen }) {
               <div className="flex justify-between items-start gap-2">
                 <div>
                   <div className="flex gap-2">
-                    <h2 className="text-[16px]">{event.title}</h2>
+                    <h2 className="text-[16px] font-bold">{event.title}</h2>
                     {isPassed && (
                       <span className="text-xs bg-white text-stone-600 px-2 py-0.5 rounded border border-black/5">
                         Passed
