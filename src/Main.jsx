@@ -18,6 +18,7 @@ export default function Main({ handleRemove, events, setIsOpen }) {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        {events.length === 0 && <p className="text-stone-950/70 text-center col-span-full mt-5">No events yet! Add one!</p>}
         {events.map((event) => {
           const daysLeft = getDaysLeft(event.targetDate);
           const isPassed = daysLeft < 0;

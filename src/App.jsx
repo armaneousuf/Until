@@ -49,6 +49,7 @@ export default function App() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+                placeholder="Event name!"
                 className="w-full outline rounded-xl p-2 mb-3"
               />
               <input
