@@ -5,3 +5,10 @@ body {
   background-color: #f6f4ef;
   font-family: "Plus Jakarta Sans", sans-serif;
 }
+
+@utility circle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}

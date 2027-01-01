@@ -18,7 +18,11 @@ export default function Main({ handleRemove, events, setIsOpen }) {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
-        {events.length === 0 && <p className="text-stone-950/70 text-center col-span-full mt-5">No events yet! Add one!</p>}
+        {events.length === 0 && (
+          <p className="text-stone-950/70 text-center col-span-full mt-5">
+            No events yet! Add one!
+          </p>
+        )}
         {events.map((event) => {
           const daysLeft = getDaysLeft(event.targetDate);
           const isPassed = daysLeft < 0;
@@ -36,10 +40,11 @@ export default function Main({ handleRemove, events, setIsOpen }) {
                 </div>
                 <button
                   onClick={() => handleRemove(event.id)}
-                  className="cursor-pointer"
+                  className="hover:circle hover:bg-stone-950/10 transition-colors hover:duration-300 cursor-pointer"
                   type="button"
+                  aria-label="Delete event"
                 >
-                  <Trash />
+                  <Trash className="size-5" />
                 </button>
               </div>
               <p className="text-2xl mt-2 tabular-nums">
