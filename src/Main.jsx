@@ -1,4 +1,5 @@
 import Trash from "../src/svgs/Trash";
+import Countdown from "./Countdown";
 import { today, formatDate, getDaysLeft, getProgress } from "./utils/date";
 export default function Main({ handleRemove, events, setIsOpen }) {
   return (
@@ -33,7 +34,14 @@ export default function Main({ handleRemove, events, setIsOpen }) {
             >
               <div className="flex justify-between items-start gap-2">
                 <div>
-                  <h2 className="text-[16px]">{event.title}</h2>
+                  <div className="flex gap-2">
+                    <h2 className="text-[16px]">{event.title}</h2>
+                    {isPassed && (
+                      <span className="text-xs bg-white text-stone-600 px-2 py-0.5 rounded border border-black/5">
+                        Passed
+                      </span>
+                    )}
+                  </div>
                   <p className="text-[13px] mt-2 text-black/60">
                     {formatDate(event.targetDate)}
                   </p>
@@ -47,18 +55,20 @@ export default function Main({ handleRemove, events, setIsOpen }) {
                   <Trash className="size-5" />
                 </button>
               </div>
-              <p className="text-2xl mt-2 tabular-nums">
-                {daysLeft === 0
-                  ? "Today!"
-                  : daysLeft > 0
-                    ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
-                    : `${Math.abs(daysLeft)} ${daysLeft === -1 ? "day" : "days"} ago`}
-                {isPassed && (
-                  <span className="ml-3 text-sm rounded p-2 bg-white">
-                    Passed
+              <div className="text-2xl mt-3 tabular-nums font-semibold tracking-tight">
+                {isPassed ? (
+                  <span className="text-black/50">
+                    {Math.abs(daysLeft)}{" "}
+                    {Math.abs(daysLeft) === 1 ? "day" : "days"} ago
                   </span>
+                ) : daysLeft === 0 ? (
+                  "Today!"
+                ) : daysLeft <= 2 ? (
+                  <Countdown targetDate={event.targetDate} />
+                ) : (
+                  `${daysLeft} days`
                 )}
-              </p>
+              </div>
               <div className="w-full h-1.5 rounded-full bg-stone-950/15 overflow-hidden mt-4">
                 <div
                   className="h-full rounded-full bg-[#4A5D4E] transition-all duration-300"

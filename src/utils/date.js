@@ -44,3 +44,15 @@ export function getProgress(createdAt, targetDate) {
   }
   return Math.min(100, Math.max(0, (elapsed / total) * 100));
 }
+
+export function getCountdown(targetDate, now) {
+  const target = new Date(targetDate + "T00:00:00");
+  const diff = target - now;
+  if (diff <= 0) return null;
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+  const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+
+  return `${d} ${d === 1 ? "day" : "days"} · ${h}h ${m}m`;
+}
