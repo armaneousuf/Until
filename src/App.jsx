@@ -1,37 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Main from "./Main";
 import { toDateKey } from "./utils/date";
 
+const loadFromLS = () => {
+  const saveData = localStorage.getItem("until");
+  return saveData ? JSON.parse(saveData) : [];
+};
+
 export default function App() {
-  const [events, setEvents] = useState([
-    {
-      id: crypto.randomUUID(),
-      title: "New Year 2027",
-      targetDate: "2027-01-01",
-      createdAt: "2026-12-01",
-    },
-    {
-      id: crypto.randomUUID(),
-      title: "Portfolio launch",
-      targetDate: "2027-01-21",
-      createdAt: "2027-01-01",
-    },
-    {
-      id: crypto.randomUUID(),
-      title: "Exam day",
-      targetDate: "2027-05-01",
-      createdAt: "2026-12-31",
-    },
-    {
-      id: crypto.randomUUID(),
-      title: "Passed day",
-      targetDate: "2026-12-01",
-      createdAt: "2026-11-30",
-    },
-  ]);
+  const [events, setEvents] = useState(loadFromLS);
   const [isOpen, setIsOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [targetDate, setTargetDate] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("until", JSON.stringify(events));
+  }, [events]);
 
   const handleRemove = (id) => {
     setEvents((prev) => prev.filter((p) => p.id !== id));
@@ -49,7 +33,9 @@ export default function App() {
         createdAt: toDateKey(new Date()),
       },
     ]);
-    (setTitle(""), setTargetDate(""), setIsOpen(false));
+    setTitle("");
+    setTargetDate("");
+    setIsOpen(false);
   };
 
   return (
