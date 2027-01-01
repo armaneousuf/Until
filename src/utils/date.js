@@ -53,6 +53,7 @@ export function getCountdown(targetDate, now) {
   const d = Math.floor(diff / (1000 * 60 * 60 * 24));
   const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
   const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+  const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
 
-  return `${d} ${d === 1 ? "day" : "days"} · ${h}h ${m}m`;
+  return `${d} ${d === 1 ? "day" : "days"} · ${h}h ${m}m ${s}s`;
 }
